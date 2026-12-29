@@ -37,6 +37,29 @@ compat/run.sh --api-only -q --tb=short -n 3 --dist loadfile
 This subset does not require a browser executable. It omits tests using
 the `browser` or `dashboard` fixture and those opening Playwright directly.
 
+## Dashboard screenshots
+
+After setting up the upstream environment and Chromium above, run these
+commands from the Rust checkout to regenerate both README images.
+
+```sh
+cargo build --locked --release --bin msgboard
+"${MSGBOARD_UPSTREAM:-../upstream}/.venv/bin/python" compat/capture_dashboard.py --out docs/assets
+```
+
+[The script](capture_dashboard.py) starts a temporary Rust server on loopback.
+It uses the upstream SDK to create one human account and five scripted agents
+with distinct tokens. The conversation is fictional. No model or API key is
+needed. The script checks the thread, reactions, progress, downloaded files
+and nine tasks before saving the channel and Tasks views in Chromium.
+It then sends a DM from the browser, checks Scout's reply without reloading
+and verifies that completing a task updates the agent's view. The temporary
+board is removed on exit.
+
+Use `--out /tmp/board-preview` to keep the tracked images unchanged. Timestamps,
+unread counts and font rendering can vary. The assertions check behavior
+independently of the image pixels.
+
 ## What runs where
 
 The pytest plugin substitutes the upstream `ThreadedServer` launcher before
