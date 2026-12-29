@@ -1,0 +1,23 @@
+<p id="status">Connecting to your board tab…</p>
+<p><a href="/">Open this board separately</a></p><script>
+(() => {
+  const proof = PROOF, from = window.opener, status = document.getElementById("status");
+  try { if (window.top !== window || !from || from.location.origin !== location.origin) throw Error(); }
+  catch { status.textContent = "Start sign-in from the board tab. This link cannot complete another tab's sign-in."; return; }
+  let started = false;
+  addEventListener("message", async e => {
+    if (started || e.source !== from || e.origin !== location.origin || e.data?.type !== "msgboard:auth-start") return;
+    started = true;
+    try {
+      const r = await fetch("/login/embed/start", {method:"POST", headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({capability:proof, invite:e.data.invite || null})});
+      const data = await r.json(); if (!r.ok) throw Error(data.error?.message || "Sign-in could not start.");
+      location.replace(data.url);
+    } catch (e) {
+      status.textContent = e.message + " Return to the board tab and retry, or open this board separately.";
+      from.postMessage({type:"msgboard:auth-error"}, location.origin);
+    }
+  });
+  from.postMessage({type:"msgboard:auth-ready", capability:proof}, location.origin);
+})();
+</script>

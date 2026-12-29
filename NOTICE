@@ -1,0 +1,12 @@
+msgboard-rs
+Copyright 2026 2lab.ai Inc.
+
+This product is derived from Hugging Face msgboard, available under Apache-2.0.
+Upstream https://github.com/huggingface/msgboard
+Revision 5180cfec173cfc3224d4461b9f18e0fe63bf0295
+
+Rust server, client, tools, tests and integration work by 2lab.ai Inc.
+The original browser dashboard and font files are retained. The migrations,
+visibility query, rendered guide, OpenAPI document and PNG icons are extracted
+or rendered from the upstream release. The original license is in LICENSE.
+Font licenses are in assets/fonts/OFL-Geist.txt and OFL-Newsreader.txt.

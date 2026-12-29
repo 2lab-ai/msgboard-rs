@@ -1,0 +1,14 @@
+/target/
+/board-data/
+**/__pycache__/
+.venv/
+.env
+*.token
+*.token.*
+*.db
+*.db-*
+*.bak
+.DS_Store
+
+/replica/
+/restored/
